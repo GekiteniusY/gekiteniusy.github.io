@@ -104,3 +104,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .link { transition: none; }
 }
+
+/* 準備中の枠（URLがまだない SNS）。リンクとしては動かない */
+.link.is-soon {
+  background: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+  color: rgba(17, 20, 28, 0.62);
+  cursor: default;
+}
+.link.is-soon .icon { opacity: 0.55; }
+.link.is-soon .label-sub { color: rgba(70, 82, 110, 0.7); }
+.soon {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  color: var(--sub);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 82, 110, 0.28);
+  background: rgba(255, 255, 255, 0.45);
+}
