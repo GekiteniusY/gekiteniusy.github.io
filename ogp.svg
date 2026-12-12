@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="與儀 源喜知 / Genkichi Yogi Webエンジニア">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4dbe5"/>
+      <stop offset="0.5" stop-color="#d9e3e6"/>
+      <stop offset="1" stop-color="#c4dcd9"/>
+    </linearGradient>
+    <radialGradient id="mint" cx="1" cy="0" r="0.8"><stop offset="0" stop-color="#bfeae2"/><stop offset="1" stop-color="#bfeae2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lav" cx="0" cy="1" r="0.8"><stop offset="0" stop-color="#d2c9f4"/><stop offset="1" stop-color="#d2c9f4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#464678" flood-opacity="0.2"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#mint)"/>
+  <rect width="1200" height="630" fill="url(#lav)"/>
+  <g filter="url(#shadow)">
+    <rect x="170" y="95" width="860" height="440" rx="56" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.9" stroke-width="3"/>
+  </g>
+  <g font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic',sans-serif">
+    <text x="250" y="255" font-size="104" font-weight="700" fill="#11141c" letter-spacing="4">與儀 源喜知</text>
+    <text x="252" y="340" font-size="50" fill="#46526e">Genkichi Yogi</text>
+    <line x1="252" y1="385" x2="560" y2="385" stroke="#2d3a5c" stroke-width="4"/>
+    <text x="252" y="455" font-size="46" fill="#11141c">Webエンジニア</text>
+  </g>
+  <circle cx="922" cy="452" r="42" fill="#0b0b0d"/>
+  <circle cx="908" cy="438" r="9" fill="#ffffff" fill-opacity="0.85"/>
+</svg>
