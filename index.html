@@ -83,6 +83,22 @@
         <span class="arrow" aria-hidden="true">›</span>
       </a>
 
+      <!-- ===== Discord（表示中）: フレンド招待リンクは 2026-12-21 17:17 JST に期限切れ。期限後もユーザー名 gy_20 で追加できるように、
+           ユーザー名を表示してタップでコピーできるようにしている ===== -->
+      <div class="link link-discord">
+        <a class="link-body" href="https://discord.gg/J2kVRVt8" target="_blank" rel="noopener">
+          <span class="icon icon-discord" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.54 5.34A16.9 16.9 0 0 0 15.44 4l-.2.4a12.3 12.3 0 0 1-.52 1.06 15.6 15.6 0 0 0-5.44 0 12 12 0 0 0-.72-1.46A16.8 16.8 0 0 0 4.46 5.34C1.86 9.2 1.15 12.97 1.5 16.68a17 17 0 0 0 5.17 2.6l.42-.58a11 11 0 0 0 .64-1.06 11 11 0 0 1-1.6-.77l.32-.25a12.1 12.1 0 0 0 11.1 0l.32.25a11 11 0 0 1-1.6.77l.64 1.06.42.58a17 17 0 0 0 5.17-2.6c.41-4.3-.7-8.03-2.96-11.34ZM8.68 14.4c-1.02 0-1.86-.94-1.86-2.08 0-1.15.82-2.08 1.86-2.08s1.87.94 1.86 2.08c0 1.14-.83 2.08-1.86 2.08Zm6.64 0c-1.02 0-1.86-.94-1.86-2.08 0-1.15.82-2.08 1.86-2.08s1.87.94 1.86 2.08c0 1.14-.82 2.08-1.86 2.08Z"/></svg>
+          </span>
+          <span class="label"><span class="label-main">Discord</span><span class="label-sub">フレンド追加</span></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+        <button type="button" class="copy-user" data-copy="gy_20" aria-label="Discordのユーザー名 gy_20 をコピー">
+          <span class="copy-user-text">ユーザー名&nbsp;<b>gy_20</b></span>
+          <span class="copy-user-hint" aria-live="polite">タップでコピー</span>
+        </button>
+      </div>
+
       <!-- ===== メール（非表示） =====
       <a class="link" href="mailto:genkichi.yogi@gmail.com">
         <span class="icon" aria-hidden="true">
@@ -94,5 +110,40 @@
       ===== -->
     </nav>
   </main>
+  <script>
+    // Discord のユーザー名をタップでコピーする（招待リンクが期限切れになった後も使えるように）
+    document.querySelectorAll(".copy-user").forEach(function (btn) {
+      var hint = btn.querySelector(".copy-user-hint");
+      var original = hint ? hint.textContent : "";
+      function done(ok) {
+        if (!hint) return;
+        hint.textContent = ok ? "コピーしました" : "コピーできませんでした";
+        btn.classList.toggle("is-copied", ok);
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () { hint.textContent = original; btn.classList.remove("is-copied"); }, 2000);
+      }
+      function fallback(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy");
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+        } else {
+          done(fallback(text));
+        }
+      });
+    });
+  </script>
 </body>
 </html>
