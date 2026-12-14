@@ -87,7 +87,6 @@ body {
   color: #fff;
 }
 .icon svg { width: 20px; height: 20px; }
-.icon-line { background: #06c755; }
 .icon-facebook { background: #1877f2; }
 .icon-linkedin { background: #0a66c2; }
 .icon-note { background: #2cb696; }
@@ -124,55 +123,4 @@ body {
   border-radius: 999px;
   border: 1px solid rgba(70, 82, 110, 0.28);
   background: rgba(255, 255, 255, 0.45);
-}
-
-/* Discord: 招待リンクを開く部分と、ユーザー名をコピーする部分を1つの枠にまとめる */
-.link-discord {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  padding: 0;
-}
-.link-body {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 60px;
-  padding: 10px 16px;
-  border-radius: 18px 18px 0 0;
-  text-decoration: none;
-  color: inherit;
-  -webkit-tap-highlight-color: transparent;
-}
-.link-body:active { transform: scale(0.985); }
-.link-body:focus-visible { outline: 3px solid rgba(45, 58, 92, 0.55); outline-offset: -3px; }
-.icon-discord { background: #5865f2; }
-.icon-discord svg { width: 22px; height: 22px; }
-
-.copy-user {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 0 16px 10px 70px;
-  padding: 6px 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(70, 82, 110, 0.22);
-  background: rgba(255, 255, 255, 0.5);
-  font: inherit;
-  font-size: 0.88rem;
-  color: var(--sub);
-  cursor: pointer;
-  text-align: left;
-  -webkit-tap-highlight-color: transparent;
-}
-.copy-user-text { white-space: nowrap; }
-.copy-user b { color: var(--ink); font-weight: 600; letter-spacing: 0.02em; }
-.copy-user:hover { background: rgba(255, 255, 255, 0.8); }
-.copy-user:focus-visible { outline: 3px solid rgba(45, 58, 92, 0.55); outline-offset: 2px; }
-.copy-user-hint { font-size: 0.75rem; white-space: nowrap; }
-.copy-user.is-copied .copy-user-hint { color: #1f7a4d; font-weight: 600; }
-
-@media (max-width: 380px) {
-  .copy-user { margin-left: 16px; padding: 6px 10px; gap: 8px; }
 }
